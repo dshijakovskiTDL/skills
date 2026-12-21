@@ -23,6 +23,6 @@ All paths are relative to the target app's repo root.
 | --- | --- |
 | Log | `docs/modern-web-guidance/log.md` |
 | Report template (the app's chosen style) | `docs/modern-web-guidance/report-template.html` |
-| Reports | `docs/modern-web-guidance/reports/YYYY-MM-DD-HHmm.html` |
+| Reports | `docs/modern-web-guidance/reports/YYYY-MM-DD.html`, or `YYYY-MM-DD-<suffix>.html` for extra reports on the same day |
 
 Skill files referenced by the guides (`assets/`, `scripts/`) live next to this `SKILL.md`; resolve them from this file's directory, not the target app's.

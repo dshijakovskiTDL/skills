@@ -27,6 +27,7 @@
       --bar-neutral: #475569;
       --bar-miss: #b45309;
       --bar-misleading: #b91c1c;
+      --bar-partially: #1d4ed8;
       --bar-text: #ffffff;
       --shadow: 0 1px 3px rgb(15 23 42 / 0.06), 0 4px 16px rgb(15 23 42 / 0.04);
       --radius: 14px;
@@ -57,6 +58,7 @@
         --bar-neutral: #94a3b8;
         --bar-miss: #fbbf24;
         --bar-misleading: #f87171;
+        --bar-partially: #60a5fa;
         --bar-text: #0b1120;
         --shadow: 0 1px 3px rgb(0 0 0 / 0.35), 0 6px 24px rgb(0 0 0 / 0.25);
       }
@@ -83,6 +85,7 @@
       --bar-neutral: #94a3b8;
       --bar-miss: #fbbf24;
       --bar-misleading: #f87171;
+      --bar-partially: #60a5fa;
       --bar-text: #0b1120;
       --shadow: 0 1px 3px rgb(0 0 0 / 0.35), 0 6px 24px rgb(0 0 0 / 0.25);
     }
@@ -310,6 +313,10 @@
     .seg.neutral { background: var(--bar-neutral); }
     .seg.miss { background: var(--bar-miss); }
     .seg.misleading { background: var(--bar-misleading); }
+    /* "Would I have done this anyway?": "no" means the guide made the whole difference */
+    .seg.anyway-no { background: var(--bar-helped); }
+    .seg.anyway-partially { background: var(--bar-partially); }
+    .seg.anyway-yes { background: var(--bar-neutral); }
 
     .legend { display: flex; flex-wrap: wrap; gap: 0.9rem 1.5rem; font-size: 0.86rem; }
     .legend-item { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); }
@@ -319,6 +326,9 @@
     .dot.neutral { background: var(--slate); }
     .dot.miss { background: var(--amber); }
     .dot.misleading { background: var(--red); }
+    .dot.anyway-no { background: var(--green); }
+    .dot.anyway-partially { background: var(--accent); }
+    .dot.anyway-yes { background: var(--slate); }
 
     .hbar-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.15rem; }
     .hbar-row {
@@ -391,6 +401,8 @@
     .verdict-box p { margin: 0.85rem 0 0; color: var(--muted); }
 
     @media (max-width: 960px) {
+      /* --nav-h is set by the script below; the sticky nav would otherwise cover anchored headings */
+      html { scroll-padding-top: calc(var(--nav-h, 0px) + 1rem); }
       .layout { grid-template-columns: 1fr; }
       .sidebar {
         position: sticky;
@@ -432,7 +444,7 @@
 
       <ul class="nav-list">
         <li><a href="#overview" class="active"><span class="nav-num">01</span> Overview</a></li>
-        <!-- Include #delta when comparing against a previous report -->
+        <!-- First report: remove #delta here and in <main>, then renumber nav items and kickers 01–07 -->
         <li><a href="#delta"><span class="nav-num">02</span> Since Last Report</a></li>
         <li><a href="#numbers"><span class="nav-num">03</span> By the Numbers</a></li>
         <li><a href="#pros"><span class="nav-num">04</span> Where It Shines</a></li>
@@ -459,6 +471,9 @@
         <span class="pill">{{APP_NAME}} · modern-web-guidance Report · {{REPORT_DATE}}</span>
         <h1>{{HEADLINE}}</h1>
         <p class="lead">{{OVERVIEW_LEAD}}</p>
+        <!-- KPI_CARDS: four of these; kpi-val color is green | accent | amber | red
+        <div class="kpi"><span class="kpi-val green">66.7%</span><span class="kpi-label">Helped</span><span class="kpi-sub">78 of 117 changed code or a decision</span></div>
+        -->
         <div class="kpi-grid">{{KPI_CARDS}}</div>
       </section>
 
@@ -469,6 +484,12 @@
           <h2>Since Last Report</h2>
           <p>{{DELTA_SUMMARY}}</p>
         </div>
+        <!-- DELTA_BODY:
+        <h3>What changed</h3>
+        <ul><li><strong>2026-12-22</strong> — High-score table layout (helped)</li></ul>
+        <p>Verdict rates: helped −0.3 pts · miss +0.7 pts.</p>
+        <p>New in the top guides: <code>sortable-table</code>.</p>
+        -->
         <div class="callout info">{{DELTA_BODY}}</div>
       </section>
 
@@ -478,6 +499,28 @@
           <h2>By the Numbers</h2>
           <p>{{NUMBERS_LEAD}}</p>
         </div>
+        <!-- NUMBERS_CARDS: two cards. Segment flex = count; label segments under ~6% with no text.
+        <div class="card">
+          <h3>Verdicts</h3>
+          <div class="stacked-bar" role="img" aria-label="78 helped, 29 neutral, 9 miss, 1 misleading">
+            <div class="seg helped" style="flex:78">66.7%</div><div class="seg neutral" style="flex:29">24.8%</div>
+            <div class="seg miss" style="flex:9">7.7%</div><div class="seg misleading" style="flex:1"></div>
+          </div>
+          <div class="legend"><span class="legend-item"><span class="dot helped"></span><strong>78</strong> helped</span> …</div>
+          <h3>Would I have done this anyway?</h3>
+          <div class="stacked-bar" role="img" aria-label="2 no, 73 partially, 42 yes">
+            <div class="seg anyway-no" style="flex:2"></div><div class="seg anyway-partially" style="flex:73">62.4%</div>
+            <div class="seg anyway-yes" style="flex:42">35.9%</div>
+          </div>
+          <div class="legend"><span class="legend-item"><span class="dot anyway-no"></span><strong>2</strong> no</span> …</div>
+        </div>
+        <div class="card">
+          <h3>Most-used guides</h3>
+          <div class="hbar-list">
+            <div class="hbar-row"><span class="hbar-label">accessibility</span><span class="hbar-track"><span class="hbar-fill" style="display:block;width:100%"></span></span><span class="hbar-val">47</span></div>
+          </div>
+        </div>
+        -->
         <div class="grid-2">{{NUMBERS_CARDS}}</div>
       </section>
 
@@ -487,6 +530,14 @@
           <h2>Where <code>modern-web-guidance</code> Shines</h2>
           <p>{{PROS_LEAD}}</p>
         </div>
+        <!-- PROS_CARDS and CONS_CARDS: one card per theme; tag is pro (wins) or con (struggles)
+        <div class="card">
+          <span class="tag pro">Win</span>
+          <h3>Accessibility guardrails on every UI tweak</h3>
+          <ul><li><strong>accessibility</strong> was retrieved more than any other guide.</li></ul>
+          <p class="quote">“Maintain a minimum contrast ratio of 3:1 for user interface component boundaries”</p>
+        </div>
+        -->
         <div class="grid-2">{{PROS_CARDS}}</div>
       </section>
 
@@ -505,6 +556,13 @@
           <h2>Misleading Entries</h2>
           <p>{{MISLEADING_LEAD}}</p>
         </div>
+        <!-- MISLEADING_BODY: one callout per misleading entry, or a single callout info saying there were none
+        <div class="callout danger">
+          <h3>Stale browser support for anchor positioning</h3>
+          <p>What the guide said, why it was wrong, and how it was caught.</p>
+          <p><strong>Rule:</strong> what to cross-check next time.</p>
+        </div>
+        -->
         {{MISLEADING_BODY}}
       </section>
 
@@ -514,12 +572,18 @@
           <h2>When &amp; How to Use It Here</h2>
           <p>{{PLAYBOOK_LEAD}}</p>
         </div>
+        <!-- PLAYBOOK_MATRIX: exactly three cards, classes do | verify | skip
+        <div class="card matrix-card do"><h3>Consult first</h3><ul><li>Contrast, target size, focus</li></ul></div>
+        <div class="card matrix-card verify"><h3>Consult, then cross-check</h3><ul><li>Browser support claims</li></ul></div>
+        <div class="card matrix-card skip"><h3>Skip or search once</h3><ul><li>Canvas game-loop physics</li></ul></div>
+        -->
         <div class="grid-3">{{PLAYBOOK_MATRIX}}</div>
       </section>
 
       <section id="verdict" class="verdict-box">
         <span class="sec-kicker">08 · Bottom Line</span>
         <h2>{{VERDICT_HEADLINE}}</h2>
+        <!-- VERDICT_BODY: two or three <p> paragraphs -->
         {{VERDICT_BODY}}
       </section>
     </main>
@@ -548,6 +612,9 @@
       syncLabel();
     });
     syncLabel();
+
+    const sidebar = document.querySelector('.sidebar');
+    new ResizeObserver(() => root.style.setProperty('--nav-h', sidebar.offsetHeight + 'px')).observe(sidebar);
 
     const links = [...document.querySelectorAll('.nav-list a')];
     const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);

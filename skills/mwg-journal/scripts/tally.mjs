@@ -1,19 +1,21 @@
 #!/usr/bin/env node
-// Usage: node tally.mjs <log.md> <reports-dir>
+// Usage: node tally.mjs <log.md> <reports-dir> [file-being-overwritten]
 // Prints JSON: { report, previous, delta }.
 // `report` is the data block the new report embeds; `previous` is the data block
 // of the newest existing report (or null); `delta` compares the two.
+// Pass the filename being overwritten so the delta compares against the report before it.
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [logPath, reportsDir] = process.argv.slice(2);
+const [logPath, reportsDir, replacing] = process.argv.slice(2);
 if (!logPath || !reportsDir) {
-  console.error('Usage: node tally.mjs <log.md> <reports-dir>');
+  console.error('Usage: node tally.mjs <log.md> <reports-dir> [file-being-overwritten]');
   process.exit(1);
 }
 
 const DATA_BLOCK = /<script type="application\/json" id="mwg-report-data">([\s\S]*?)<\/script>/;
+const REPORT_FILE = /^\d{4}-\d{2}-\d{2}(-[a-z0-9-]+)?\.html$/;
 const VERDICTS = ['helped', 'neutral', 'miss', 'misleading'];
 const ANYWAY = ['partially', 'yes', 'no'];
 
@@ -33,9 +35,7 @@ function parseEntries(md) {
         const line = lines.find((l) => l.startsWith(`- **${name}`));
         return line ? line.replace(/^- \*\*[^*]+\*\*:?\s*/, '').trim() : '';
       };
-      const retrieved = [...field('Retrieved').matchAll(/`([^`]+)`/g)]
-        .map((m) => m[1].trim())
-        .filter((id) => /^[a-z0-9-]+$/.test(id));
+      const retrieved = parseRetrieved(field('Retrieved'));
       return {
         date: match ? match[1] : null,
         title: (match ? match[2] : heading).trim(),
@@ -44,6 +44,16 @@ function parseEntries(md) {
         retrieved,
       };
     });
+}
+
+// Only the leading list counts: "`a`, `b`. `c` was not retrieved" or "none (matches were `d`)"
+// mention guides that were not used.
+function parseRetrieved(raw) {
+  if (/^none\b/i.test(raw)) return [];
+  const list = raw.split(/\.\s|\s\(/)[0];
+  return [...list.matchAll(/`([^`]+)`/g)]
+    .map((m) => m[1].trim())
+    .filter((id) => /^[a-z0-9-]+$/.test(id));
 }
 
 function normalizeVerdict(raw) {
@@ -87,19 +97,23 @@ function summarize(entries) {
   };
 }
 
-function latestReport(dir) {
+// Suffixes are user-chosen, so filenames do not sort by age; use the embedded generatedAt.
+function latestReport(dir, replacing) {
   if (!existsSync(dir)) return null;
-  const files = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}-\d{4}\.html$/.test(f)).sort();
-  for (const file of files.reverse()) {
+  let latest = null;
+  for (const file of readdirSync(dir)) {
+    if (file === replacing || !REPORT_FILE.test(file)) continue;
     const match = readFileSync(join(dir, file), 'utf8').match(DATA_BLOCK);
     if (!match) continue;
+    let data;
     try {
-      return { file, data: JSON.parse(match[1]) };
+      data = JSON.parse(match[1]);
     } catch {
       continue;
     }
+    if (!latest || (data.generatedAt ?? '') > (latest.data.generatedAt ?? '')) latest = { file, data };
   }
-  return null;
+  return latest;
 }
 
 const entries = parseEntries(readFileSync(logPath, 'utf8'));
@@ -110,7 +124,7 @@ const report = {
   entries: entries.map(({ date, title, verdict }) => ({ date, title, verdict })),
 };
 
-const prev = latestReport(reportsDir);
+const prev = latestReport(reportsDir, replacing);
 let delta = null;
 if (prev) {
   const key = (e) => `${e.date}|${e.title}`;

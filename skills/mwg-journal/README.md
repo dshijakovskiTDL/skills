@@ -39,7 +39,7 @@ Or pass style notes for a custom look:
 
 - Tallies `docs/modern-web-guidance/log.md` with `scripts/tally.mjs` (verdict breakdown, "would I have done this anyway?" breakdown, most-used guides, and delta since the previous report).
 - On the first report, asks whether to use the built-in generic template or a custom style, saves it to `docs/modern-web-guidance/report-template.html`, and records the style in the log so future reports stay visually consistent.
-- Writes a self-contained HTML presentation to `docs/modern-web-guidance/reports/YYYY-MM-DD-HHmm.html` with a **Since Last Report** section comparing against the previous report.
+- Writes a self-contained HTML presentation to `docs/modern-web-guidance/reports/YYYY-MM-DD.html` with a **Since Last Report** section comparing against the previous report. If a report already exists for today, asks whether to overwrite it or save under a suffix you choose (e.g. `2026-12-21-afternoon.html`).
 - Adds the new report to the `## Reports` index in `docs/modern-web-guidance/log.md`.
 
 ## Files created in the target app
@@ -49,6 +49,7 @@ docs/modern-web-guidance/
 ├── log.md
 ├── report-template.html
 └── reports/
-    ├── 2026-12-21-1545.html
-    └── 2026-12-28-1015.html
+    ├── 2026-12-21.html
+    ├── 2026-12-21-afternoon.html
+    └── 2026-12-28.html
 ```

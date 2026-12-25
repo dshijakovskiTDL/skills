@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>{{SUBJECT}} journal report ({{REPORT_DATE}})</title>
+  <style>/*CSS*/</style>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Report sections">
+      <div class="brand">
+        <span class="brand-eyebrow">Field Evaluation</span>
+        <p class="brand-title">{{SUBJECT}}</p>
+      </div>
+      <ul class="nav-list">
+        <li><a href="#overview"><span class="nav-num">01</span> Overview</a></li>
+        <li><a href="#delta"><span class="nav-num">02</span> Since Last Report</a></li>
+        <li><a href="#numbers"><span class="nav-num">03</span> By the Numbers</a></li>
+        <li><a href="#pros"><span class="nav-num">04</span> Where It Shines</a></li>
+        <li><a href="#cons"><span class="nav-num">05</span> Blind Spots &amp; Cons</a></li>
+        <li><a href="#hurt"><span class="nav-num">06</span> Hurt &amp; Risks</a></li>
+        <li><a href="#playbook"><span class="nav-num">07</span> Usage Playbook</a></li>
+        <li><a href="#verdict"><span class="nav-num">08</span> Bottom Line</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <p class="meta-note">
+          Generated {{REPORT_TIMESTAMP}}<br />
+          {{ENTRY_COUNT}} entries · {{DATE_RANGE}}
+        </p>
+      </div>
+    </nav>
+    <main>
+      <section id="overview" class="hero" tabindex="-1">
+        <span class="pill">{{SUBJECT}} · journal Report · {{REPORT_DATE}}</span>
+        <h1>{{HEADLINE}}</h1>
+        <p class="lead">{{OVERVIEW_LEAD}}</p>
+        <div class="kpi-grid">{{KPI_CARDS}}</div>
+      </section>
+      <section id="delta" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">02 · Trend</span>
+          <h2>Since Last Report</h2>
+          <p>{{DELTA_SUMMARY}}</p>
+        </div>
+        <div class="callout info">{{DELTA_BODY}}</div>
+      </section>
+      <section id="numbers" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">03 · Quantitative Breakdown</span>
+          <h2>By the Numbers</h2>
+          <p>{{NUMBERS_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{NUMBERS_CARDS}}</div>
+      </section>
+      <section id="pros" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">04 · Strengths &amp; Wins</span>
+          <h2>Where {{SUBJECT}} Shines</h2>
+          <p>{{PROS_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{PROS_CARDS}}</div>
+      </section>
+      <section id="cons" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">05 · Limitations &amp; Friction</span>
+          <h2>Where It Struggles</h2>
+          <p>{{CONS_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{CONS_CARDS}}</div>
+      </section>
+      <section id="hurt" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">06 · Staleness &amp; Risks</span>
+          <h2>Hurt &amp; Risks</h2>
+          <p>{{HURT_LEAD}}</p>
+        </div>
+        {{HURT_BODY}}
+      </section>
+      <section id="playbook" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">07 · Practical Playbook</span>
+          <h2>When &amp; How to Use It Here</h2>
+          <p>{{PLAYBOOK_LEAD}}</p>
+        </div>
+        <div class="grid-3">{{PLAYBOOK_MATRIX}}</div>
+      </section>
+      <section id="verdict" class="verdict-box" tabindex="-1">
+        <span class="sec-kicker">08 · Bottom Line</span>
+        <h2>{{VERDICT_HEADLINE}}</h2>
+        {{VERDICT_BODY}}
+      </section>
+    </main>
+  </div>
+  <script type="application/json" id="journal-report-data">{{REPORT_DATA_JSON}}</script>
+  <script>/*JS*/</script>
+</body>
+</html>

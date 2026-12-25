@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Journal compare ({{REPORT_DATE}})</title>
+  <style>/*CSS*/</style>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Compare sections">
+      <div class="brand">
+        <span class="brand-eyebrow">Field Evaluation</span>
+        <p class="brand-title">{{SUBJECTS}}</p>
+      </div>
+      <ul class="nav-list">
+        <li><a href="#overview"><span class="nav-num">01</span> Decision</a></li>
+        <li><a href="#timeline"><span class="nav-num">02</span> Timeline</a></li>
+        <li><a href="#lookup"><span class="nav-num">03</span> Lookup &amp; Docs</a></li>
+        <li><a href="#onboarding"><span class="nav-num">04</span> Onboarding</a></li>
+        <li><a href="#reliability"><span class="nav-num">05</span> Reliability</a></li>
+        <li><a href="#impact"><span class="nav-num">06</span> Impact</a></li>
+        <li><a href="#cost"><span class="nav-num">07</span> Cost</a></li>
+        <li><a href="#numbers"><span class="nav-num">08</span> By the Numbers</a></li>
+        <li><a href="#verdict"><span class="nav-num">09</span> Bottom Line</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <p class="meta-note">
+          Generated {{REPORT_TIMESTAMP}}<br />
+          {{ENTRY_COUNT}} entries · {{DATE_RANGE}}
+        </p>
+      </div>
+    </nav>
+    <main>
+      <section id="overview" class="hero" tabindex="-1">
+        <span class="pill">journal compare · {{REPORT_DATE}}</span>
+        <h1>{{HEADLINE}}</h1>
+        <p class="lead">{{OVERVIEW_LEAD}}</p>
+        <div class="kpi-grid">{{KPI_CARDS}}</div>
+      </section>
+      <section id="timeline" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">02 · Ease over time</span>
+          <h2>Timeline</h2>
+          <p>{{TIMELINE_LEAD}}</p>
+        </div>
+        <div class="callout info">{{TIMELINE_BODY}}</div>
+      </section>
+      <section id="lookup" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">03 · Finding a trustworthy answer</span>
+          <h2>Lookup &amp; Docs</h2>
+          <p>{{LOOKUP_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{LOOKUP_CARDS}}</div>
+      </section>
+      <section id="onboarding" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">04 · First productive hours</span>
+          <h2>Onboarding</h2>
+          <p>{{ONBOARDING_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{ONBOARDING_CARDS}}</div>
+      </section>
+      <section id="reliability" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">05 · Bugs, surprises, workarounds</span>
+          <h2>Reliability</h2>
+          <p>{{RELIABILITY_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{RELIABILITY_CARDS}}</div>
+      </section>
+      <section id="impact" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">06 · What changed in the work</span>
+          <h2>Impact</h2>
+          <p>{{IMPACT_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{IMPACT_CARDS}}</div>
+      </section>
+      <section id="cost" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">07 · Price, license, paid tiers</span>
+          <h2>Cost</h2>
+          <p>{{COST_LEAD}}</p>
+        </div>
+        <div class="callout info">{{COST_BODY}}</div>
+      </section>
+      <section id="numbers" tabindex="-1">
+        <div class="sec-head">
+          <span class="sec-kicker">08 · Supporting counts</span>
+          <h2>By the Numbers</h2>
+          <p>{{NUMBERS_LEAD}}</p>
+        </div>
+        <div class="grid-2">{{NUMBERS_CARDS}}</div>
+      </section>
+      <section id="verdict" class="verdict-box" tabindex="-1">
+        <span class="sec-kicker">09 · Bottom Line</span>
+        <h2>{{VERDICT_HEADLINE}}</h2>
+        {{VERDICT_BODY}}
+      </section>
+    </main>
+  </div>
+  <script type="application/json" id="journal-compare-data">{{REPORT_DATA_JSON}}</script>
+  <script>/*JS*/</script>
+</body>
+</html>
